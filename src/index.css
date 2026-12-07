@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* 1. CONFIGURAZIONE TEMA (Font, Colori, Breakpoint Responsive) */
+@theme {
+  /* Definizione dei font (genera le classi font-sans e font-display) */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+
+  /* Colori personalizzati del brand (genera bg-brand, text-brand, ecc.) */
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+
+  /* Personalizzazione breakpoint responsive (opzionale: Tailwind ha già sm, md, lg, xl, 2xl) */
+  --breakpoint-xs: 30rem;
+  /* 480px - aggiunge il prefisso xs: */
+  --breakpoint-3xl: 120rem;
+  /* 1920px - aggiunge il prefisso 3xl: */
+}
+
+/* 2. STILI GLOBALI DI BASE */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
